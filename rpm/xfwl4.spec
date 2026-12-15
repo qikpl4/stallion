@@ -1,9 +1,5 @@
 # Xfce 4.21 spec file for xfwl4 - Maintainable for 4.22
-# NOTE: Requires additional dependencies not in CentOS Stream 10 repos:
-#   - libdisplay-info >= 0.3.0 (currently 0.2.0 in repos)
-#   - pixman >= 0.44.0 (currently 0.43.4 in repos)  
-#   - libseat >= 0.9.0 (not in repos)
-# Build these first before attempting xfwl4.
+# libdisplay-info, pixman and libseat requirements are all met by ELN.
 
 %global xfce_major 4
 %global xfce_minor 21

@@ -3,7 +3,7 @@
 
 Name:           Thunar
 Version:        4.21.8
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Thunar File Manager
 
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -77,7 +77,6 @@ sed -i 's!internet-mail!mail-message-new!' \
         plugins/thunar-sendto-email/thunar-sendto-email.desktop.in.in
 
 %build
-export CFLAGS="%{optflags} -DGLIB_VERSION_2_84=2840 -Dg_variant_builder_init_static=g_variant_builder_init"
 %meson \
     -Dgtk-doc=true \
     -Dintrospection=true \

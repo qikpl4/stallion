@@ -5,7 +5,7 @@
 
 Name:           xfce4-panel
 Version:        4.21.3
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Next generation panel for Xfce
 
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
@@ -19,8 +19,10 @@ BuildRequires:  gcc
 BuildRequires:  gettext
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  gtk-layer-shell-devel >= 0.7.0
+BuildRequires:  gtk-doc
+BuildRequires:  libdbusmenu-gtk3-devel
+BuildRequires:  vala
 BuildRequires:  gtk3-devel
-BuildRequires:  libwnck3-devel >= 3.14
 BuildRequires:  libxfce4ui-devel >= %{xfce_version}
 BuildRequires:  libxfce4windowing-devel >= 4.20.6
 BuildRequires:  libxml2-devel >= 2.4.0
@@ -46,13 +48,13 @@ Development files for xfce4-panel.
 
 %build
 %meson \
-    -Dgtk-doc=false \
+    -Dgtk-doc=true \
     -Dintrospection=true \
-    -Dvala=disabled \
+    -Dvala=enabled \
     -Dx11=disabled \
     -Dwayland=enabled \
     -Dgtk-layer-shell=enabled \
-    -Ddbusmenu=disabled
+    -Ddbusmenu=enabled
 
 %meson_build
 
@@ -87,5 +89,7 @@ Development files for xfce4-panel.
 %{_libdir}/pkgconfig/libxfce4panel-2.0.pc
 %{_libdir}/girepository-1.0/Libxfce4panel-*
 %{_datadir}/gir-1.0/Libxfce4panel-*
+%doc %{_datadir}/gtk-doc/html/libxfce4panel-2.0/
+%{_datadir}/vala/vapi/libxfce4panel-2.0.*
 
 %changelog

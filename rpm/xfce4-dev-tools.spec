@@ -2,7 +2,7 @@
 
 Name:           xfce4-dev-tools
 Version:        4.21.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Xfce developer tools
 
 License:        GPL-2.0-or-later
@@ -16,6 +16,7 @@ BuildRequires:  intltool
 BuildRequires:  make
 BuildRequires:  glib2-devel
 BuildRequires:  libxslt-devel
+BuildRequires:  docbook-style-xsl
 BuildRequires:  meson
 Requires:       autoconf
 Requires:       automake

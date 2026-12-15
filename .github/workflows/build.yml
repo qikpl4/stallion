@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: dnf install lorax -y
-      - run: curl -O https://mirror.stream.centos.org/10-stream/BaseOS/x86_64/os/images/boot.iso
+      - run: curl -O https://dl.fedoraproject.org/pub/eln/1/BaseOS/x86_64/os/images/boot.iso
       
       - run: mkksiso bootc/ks.cfg boot.iso stallion-netinst.iso
 

@@ -5,7 +5,7 @@
 
 Name:           libxfce4ui
 Version:        4.21.10
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        Commonly used Xfce widgets
 
 License:        LGPL-2.1-or-later
@@ -25,8 +25,11 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  gettext
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  vala
-BuildRequires:  pkgconfig(libgtop-2.0) >= 2.24.0
+BuildRequires:  pkgconfig(libgtop-2.0) >= 2.41.3
 BuildRequires:  pkgconfig(epoxy) >= 1.2
+BuildRequires:  pkgconfig(wayland-client)
+BuildRequires:  pkgconfig(wayland-scanner)
+BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(gudev-1.0) >= 232
 BuildRequires:  xfce4-dev-tools
 
@@ -65,7 +68,7 @@ developing applications that use %{name}.
     -Dx11=enabled \
     -Dwayland=enabled \
     -Dsession-management=enabled \
-    -Dlibgtop=disabled \
+    -Dlibgtop=enabled \
     -Depoxy=enabled \
     -Dgudev=enabled
 

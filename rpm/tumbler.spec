@@ -5,7 +5,7 @@
 
 Name:           tumbler
 Version:        4.21.1
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        D-Bus service for applications to request thumbnails
 
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later
@@ -27,6 +27,7 @@ BuildRequires:  libxfce4util-devel >= %{xfce_version}
 BuildRequires:  make
 BuildRequires:  meson
 BuildRequires:  poppler-glib-devel
+BuildRequires:  gtk-doc
 BuildRequires:  systemd-rpm-macros
 
 %description
@@ -48,7 +49,7 @@ that use %{name}.
 
 %build
 %meson \
-    -Dgtk-doc=false \
+    -Dgtk-doc=true \
     -Dcover-thumbnailer=enabled \
     -Ddesktop-thumbnailer=enabled \
     -Dffmpeg-thumbnailer=disabled \
@@ -86,5 +87,6 @@ that use %{name}.
 %{_includedir}/tumbler-1/
 %{_libdir}/libtumbler-1.so
 %{_libdir}/pkgconfig/tumbler-1.pc
+%doc %{_datadir}/gtk-doc/html/tumbler/
 
 %changelog

@@ -5,7 +5,7 @@
 
 Name:           xfdesktop
 Version:        4.21.1
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Desktop manager for the Xfce Desktop Environment
 
 License:        GPL-2.0-or-later
@@ -22,10 +22,11 @@ BuildRequires:  libgudev1-devel >= 145
 BuildRequires:  libICE-devel
 BuildRequires:  libnotify-devel >= 0.4.0
 BuildRequires:  libSM-devel
-BuildRequires:  libwnck3-devel >= 3.14
 BuildRequires:  libxfce4ui-devel >= %{xfce_version}
 BuildRequires:  libxfce4windowing-devel >= 4.20.6
 BuildRequires:  libyaml-devel
+BuildRequires:  pkgconfig(gstreamer-1.0) >= 1.18.0
+BuildRequires:  gstreamer1-plugins-good-gtk
 BuildRequires:  make
 BuildRequires:  meson
 BuildRequires:  Thunar-devel >= 1.8.0
@@ -44,7 +45,7 @@ This package includes a desktop manager for the Xfce Desktop Environment.
 %build
 %meson \
     -Dx11=disabled \
-    -Dvideo-backdrop=false \
+    -Dvideo-backdrop=true \
     -Dtests=false
 
 %meson_build

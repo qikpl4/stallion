@@ -5,7 +5,7 @@
 
 Name:           xfconf
 Version:        4.21.2
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Hierarchical configuration system for Xfce
 
 License:        GPL-2.0-only
@@ -20,6 +20,7 @@ BuildRequires:  pkgconfig(libxfce4util-1.0) >= %{xfce_version}
 BuildRequires:  pkgconfig(dbus-1) >= 1.1.0
 BuildRequires:  gettext
 BuildRequires:  gobject-introspection-devel
+BuildRequires:  gtk-doc
 BuildRequires:  vala
 BuildRequires:  systemd-rpm-macros
 
@@ -49,7 +50,7 @@ to compile applications for xfconf.
 
 %build
 %meson \
-    -Dgtk-doc=false \
+    -Dgtk-doc=true \
     -Dintrospection=true \
     -Dvala=enabled \
     -Dgsettings-backend=true
@@ -80,5 +81,6 @@ to compile applications for xfconf.
 %{_libdir}/pkgconfig/*.pc
 %{_includedir}/xfce4/xfconf-0
 %{_libdir}/gio/modules/libxfconfgsettingsbackend.so
+%doc %{_datadir}/gtk-doc/
 
 %changelog

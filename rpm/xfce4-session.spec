@@ -5,7 +5,7 @@
 
 Name:           xfce4-session
 Version:        4.21.2
-Release:        8%{?dist}
+Release:        10%{?dist}
 Summary:        Xfce session manager
 
 License:        GPL-2.0-or-later
@@ -18,15 +18,16 @@ BuildRequires:  glib2-devel >= 2.72.0
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  gtk-layer-shell-devel
 BuildRequires:  gtk3-devel >= 3.24.0
+BuildRequires:  gtk-doc
 BuildRequires:  iceauth
 BuildRequires:  intltool
 BuildRequires:  libICE-devel
 BuildRequires:  libSM-devel
 BuildRequires:  libX11-devel
-BuildRequires:  libwnck3-devel >= 3.10.0
 BuildRequires:  libxfce4ui-devel >= %{xfce_version}
 BuildRequires:  libxfce4util-devel >= %{xfce_version}
 BuildRequires:  libxfce4windowing-devel >= 4.19.2
+BuildRequires:  vala
 BuildRequires:  make
 BuildRequires:  meson
 BuildRequires:  polkit-devel
@@ -64,10 +65,10 @@ Development files for xfce4-session.
 
 %build
 %meson \
-    -Dgtk-doc=false \
+    -Dgtk-doc=true \
     -Dintrospection=true \
-    -Dvala=disabled \
-    -Dx11=enabled \
+    -Dvala=enabled \
+    -Dx11=disabled \
     -Dwayland=enabled \
     -Dgtk-layer-shell=enabled \
     -Dpolkit=enabled
@@ -102,7 +103,6 @@ Development files for xfce4-session.
 %{_datadir}/polkit-1/actions/org.xfce.session.policy
 %{_datadir}/wayland-sessions/xfce-wayland.desktop
 %{_datadir}/xdg-desktop-portal/xfce-portals.conf
-%{_datadir}/xsessions/xfce.desktop
 %{_datadir}/xfce4/labwc/labwc-environment
 %{_datadir}/xfce4/labwc/labwc-rc.xml
 
@@ -112,5 +112,7 @@ Development files for xfce4-session.
 %{_libdir}/pkgconfig/libxfce4session-client-1.pc
 %{_libdir}/girepository-1.0/Libxfce4sessionclient-*
 %{_datadir}/gir-1.0/Libxfce4sessionclient-*
+%doc %{_datadir}/gtk-doc/html/libxfce4session-client/
+%{_datadir}/vala/vapi/libxfce4session-client-1.*
 
 %changelog
