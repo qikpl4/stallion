@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           xfce4-appfinder
-Version:        4.21.1
-Release:        2%{?dist}
+Version:        4.21.2
+Release:        1%{?dist}
 Summary:        Application finder for Xfce
 
 License:        GPL-2.0-or-later

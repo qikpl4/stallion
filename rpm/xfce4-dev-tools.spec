@@ -1,14 +1,14 @@
 %global xfceversion 4.21
 
 Name:           xfce4-dev-tools
-Version:        4.21.2
-Release:        6%{?dist}
+Version:        4.21.3
+Release:        1%{?dist}
 Summary:        Xfce developer tools
 
 License:        GPL-2.0-or-later
 URL:            https://docs.xfce.org/xfce/xfce4-dev-tools/start
 #VCS git:https://gitlab.xfce.org/xfce/xfce4-dev-tools.git
-Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.bz2
+Source0:        https://archive.xfce.org/src/xfce/%{name}/%{xfceversion}/%{name}-%{version}.tar.xz
 
 BuildRequires:  gettext-devel
 BuildRequires:  libtool
@@ -33,16 +33,16 @@ that want to build Xfce from Git.
 %autosetup
 
 %build
-%configure
-%make_build
+%meson
+%meson_build
 
 %install
-%make_install
+%meson_install
 
 
 %files
 %license COPYING
-%doc AUTHORS ChangeLog HACKING NEWS
+%doc AUTHORS HACKING NEWS
 %{_bindir}/xfce-build
 %{_bindir}/xfce-do-release
 %{_bindir}/xfce-get-release-notes

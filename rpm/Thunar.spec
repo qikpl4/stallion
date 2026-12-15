@@ -1,15 +1,15 @@
 %global _hardened_build 1
-%global xfceversion 4.20
+%global xfceversion 4.21
 
 Name:           Thunar
-Version:        4.20.10
-Release:        3%{?dist}
+Version:        4.21.8
+Release:        1%{?dist}
 Summary:        Thunar File Manager
 
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later
 URL:            http://thunar.xfce.org/
 #VCS git:git://git.xfce.org/xfce/thunar
-Source0:        https://archive.xfce.org/src/xfce/thunar/%{xfceversion}/thunar-%{version}.tar.bz2
+Source0:        https://archive.xfce.org/src/xfce/thunar/%{xfceversion}/thunar-%{version}.tar.xz
 
 BuildRequires:  gcc
 BuildRequires:  make
@@ -19,6 +19,11 @@ BuildRequires:  pkgconfig(gudev-1.0) >= 145
 BuildRequires:  pkgconfig(libexif) >= 0.6.0
 BuildRequires:  pkgconfig(libpcre2-8) >= 10.0
 BuildRequires:  pkgconfig(libnotify) >= 0.4.0
+BuildRequires:  pkgconfig(gexiv2) >= 0.14.2
+BuildRequires:  libgudev-devel
+BuildRequires:  libcanberra-devel
+BuildRequires:  vte291-devel
+BuildRequires:  pkgconfig(polkit-gobject-1) >= 124
 BuildRequires:  pkgconfig(libxfce4ui-2) >= %{xfceversion}
 BuildRequires:  pkgconfig(libxfce4panel-2.0) >= %{xfceversion}
 BuildRequires:  libSM-devel
@@ -29,6 +34,8 @@ BuildRequires:  desktop-file-utils >= 0.7
 BuildRequires:  libappstream-glib
 BuildRequires:  gobject-introspection-devel
 BuildRequires:  gtk-doc
+BuildRequires:  meson
+BuildRequires:  pkgconfig(libxfce4session-client-1) >= 4.21.2
 Requires:       shared-mime-info
 Requires:       dbus
 Requires:       gvfs
@@ -71,25 +78,20 @@ sed -i 's!internet-mail!mail-message-new!' \
 
 %build
 export CFLAGS="%{optflags} -DGLIB_VERSION_2_84=2840 -Dg_variant_builder_init_static=g_variant_builder_init"
-%configure --enable-dbus
-# Remove rpaths
-sed -i 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' libtool
-sed -i 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' libtool
-export LD_LIBRARY_PATH="`pwd`/thunarx/.libs"
-%make_build
+%meson \
+    -Dgtk-doc=true \
+    -Dintrospection=true \
+    -Dx11=enabled \
+    -Dsession-management=enabled \
+    -Dtests=false
+%meson_build
 
 
 %install
-%make_install
+%meson_install
 
-# fixes wrong library permissions
-chmod 755 %{buildroot}%{_libdir}/*.so
-
-make -C examples distclean
-rm -f examples/Makefile.am examples/tex-open-terminal/Makefile.am
-
-# 2 of the example files need to not be executable 
-# so they don't pull in dependencies. 
+# 2 of the example files need to not be executable
+# so they don't pull in dependencies.
 chmod 644 examples/thunar-file-manager.py
 chmod 644 examples/xfce-file-manager.py
 
@@ -123,7 +125,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 
 %files -f thunar.lang
 %license COPYING COPYING.LIB
-%doc ChangeLog NEWS AUTHORS HACKING THANKS
+%doc NEWS AUTHORS HACKING THANKS
 %doc docs/README.gtkrc
 # exclude docs that we have moved to the above
 %exclude %{_datadir}/doc/thunar/README.gtkrc
@@ -161,8 +163,6 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 
 %files docs
 %dir %{_datadir}/gtk-doc/html/thunarx
-%dir %{_datadir}/gtk-doc/html/thunar
 %{_datadir}/gtk-doc/html/thunarx/*
-%{_datadir}/gtk-doc/html/thunar/*
 
 %changelog

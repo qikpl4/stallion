@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           libxfce4ui
-Version:        4.21.9
-Release:        2%{?dist}
+Version:        4.21.10
+Release:        1%{?dist}
 Summary:        Commonly used Xfce widgets
 
 License:        LGPL-2.1-or-later
@@ -65,8 +65,7 @@ developing applications that use %{name}.
     -Dx11=enabled \
     -Dwayland=enabled \
     -Dsession-management=enabled \
-    -Dstartup-notification=enabled \
-    -Dlibgtop=enabled \
+    -Dlibgtop=disabled \
     -Depoxy=enabled \
     -Dgudev=enabled
 
