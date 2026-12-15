@@ -1,6 +1,6 @@
 # Stallion
 
-Stallion is an experimental suite shipping Xfce 4.21 (for the most part) using CentOS Stream 10 and Wayland.
+Stallion is an experimental suite shipping Xfce 4.21/4.22 (for the most part) using Fedora ELN and Wayland.
 
 It consists of both a [Copr repo](https://copr.fedorainfracloud.org/coprs/charles2/stallion/) and a bootc image.
 
