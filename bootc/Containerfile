@@ -1,6 +1,6 @@
 FROM quay.io/fedora/eln-bootc:latest
 
-RUN dnf remove -y console-login-helper-messages-profile && dnf clean all
+RUN dnf remove -y console-login-helper-messages-profile kmscon && dnf clean all
 
 RUN curl -o /etc/yum.repos.d/stallion.repo https://copr.fedorainfracloud.org/coprs/charles2/stallion/repo/fedora-eln/charles2-stallion-fedora-eln.repo && \
     dnf clean all
@@ -37,8 +37,6 @@ RUN dnf install -y \
     xfwm4 \
     xset && \
     dnf clean all
-
-RUN systemctl mask kmscon
 
 RUN sed -i "s/bootc upgrade --apply/bootc upgrade/g" /usr/lib/systemd/system/bootc-fetch-apply-updates.service
 
