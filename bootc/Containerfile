@@ -38,6 +38,8 @@ RUN dnf install -y \
     xset && \
     dnf clean all
 
+RUN systemctl enable getty@.service
+
 RUN sed -i "s/bootc upgrade --apply/bootc upgrade/g" /usr/lib/systemd/system/bootc-fetch-apply-updates.service
 
 RUN bootc container lint
