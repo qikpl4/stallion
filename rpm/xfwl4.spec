@@ -80,6 +80,7 @@ Development files for xfwl4.
 %license LICENSE
 %{_bindir}/xfwl4
 %{_datadir}/wayland-sessions/xfwl4.desktop
+%{_datadir}/icons/hicolor/scalable/apps/xfce4-xfwl4.svg
 %{_datadir}/locale/*/LC_MESSAGES/xfwl4.mo
 %{_datadir}/xfce4/xfwl4/defaults
 
