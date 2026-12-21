@@ -101,7 +101,7 @@ developing applications that use %{name}.
 %{_datadir}/gir-1.0/Libxfce4windowingui-0.0.gir
 %{_datadir}/vala/vapi/libxfce4windowing-0*
 %{_datadir}/vala/vapi/libxfce4windowingui-0*
-%doc %{_datadir}/gtk-doc/html/libxfce4windowing
-%doc %{_datadir}/gtk-doc/html/libxfce4windowingui
+%doc %{_datadir}/gtk-doc/html/libxfce4windowing-0
+%doc %{_datadir}/gtk-doc/html/libxfce4windowingui-0
 
 %changelog
