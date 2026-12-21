@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           xfce4-session
-Version:        4.21.2
-Release:        10%{?dist}
+Version:        4.21.3
+Release:        1%{?dist}
 Summary:        Xfce session manager
 
 License:        GPL-2.0-or-later

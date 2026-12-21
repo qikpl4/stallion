@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           exo
-Version:        4.21.0
-Release:        2%{?dist}
+Version:        4.21.1
+Release:        1%{?dist}
 Summary:        Application library for the Xfce desktop environment
 
 License:        LGPL-2.1-or-later AND GPL-2.0-or-later

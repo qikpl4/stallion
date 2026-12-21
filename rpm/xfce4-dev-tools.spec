@@ -1,8 +1,8 @@
 %global xfceversion 4.21
 
 Name:           xfce4-dev-tools
-Version:        4.21.3
-Release:        2%{?dist}
+Version:        4.21.4
+Release:        1%{?dist}
 Summary:        Xfce developer tools
 
 License:        GPL-2.0-or-later

@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           tumbler
-Version:        4.21.1
-Release:        5%{?dist}
+Version:        4.21.2
+Release:        1%{?dist}
 Summary:        D-Bus service for applications to request thumbnails
 
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later

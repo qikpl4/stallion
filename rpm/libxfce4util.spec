@@ -6,7 +6,7 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           libxfce4util
-Version:        4.21.1
+Version:        4.21.2
 Release:        1%{?dist}
 Summary:        Utility library for the Xfce desktop environment
 

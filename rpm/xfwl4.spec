@@ -6,8 +6,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           xfwl4
-Version:        4.21.1
-Release:        2%{?dist}
+Version:        4.21.3
+Release:        1%{?dist}
 Summary:        Xfce Wayland compositor
 
 License:        GPL-3.0-or-later

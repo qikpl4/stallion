@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           xfdesktop
-Version:        4.21.1
-Release:        9%{?dist}
+Version:        4.21.2
+Release:        1%{?dist}
 Summary:        Desktop manager for the Xfce Desktop Environment
 
 License:        GPL-2.0-or-later

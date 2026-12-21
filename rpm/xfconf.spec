@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           xfconf
-Version:        4.21.2
-Release:        5%{?dist}
+Version:        4.21.3
+Release:        1%{?dist}
 Summary:        Hierarchical configuration system for Xfce
 
 License:        GPL-2.0-only

@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           libxfce4ui
-Version:        4.21.10
-Release:        3%{?dist}
+Version:        4.21.11
+Release:        1%{?dist}
 Summary:        Commonly used Xfce widgets
 
 License:        LGPL-2.1-or-later

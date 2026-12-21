@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           xfce4-settings
-Version:        4.21.3
-Release:        3%{?dist}
+Version:        4.21.4
+Release:        1%{?dist}
 Summary:        Settings Manager for Xfce
 
 License:        GPL-2.0-or-later

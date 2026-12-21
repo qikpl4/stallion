@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           xfce4-power-manager
-Version:        4.21.1
-Release:        2%{?dist}
+Version:        4.21.2
+Release:        1%{?dist}
 Summary:        Power management for the Xfce desktop environment
 
 License:        GPL-2.0-or-later

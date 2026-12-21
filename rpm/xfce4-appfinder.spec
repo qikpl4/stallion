@@ -4,7 +4,7 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           xfce4-appfinder
-Version:        4.21.2
+Version:        4.21.3
 Release:        1%{?dist}
 Summary:        Application finder for Xfce
 

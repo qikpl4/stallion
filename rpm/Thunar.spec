@@ -2,8 +2,8 @@
 %global xfceversion 4.21
 
 Name:           Thunar
-Version:        4.21.8
-Release:        2%{?dist}
+Version:        4.21.9
+Release:        1%{?dist}
 Summary:        Thunar File Manager
 
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later

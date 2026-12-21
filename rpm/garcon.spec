@@ -4,8 +4,8 @@
 %global xfce_version %{xfce_major}.%{xfce_minor}
 
 Name:           garcon
-Version:        4.21.0
-Release:        2%{?dist}
+Version:        4.21.1
+Release:        1%{?dist}
 Summary:        Implementation of the freedesktop.org menu specification
 
 License:        LGPL-2.1-or-later AND GFDL-1.1-or-later
