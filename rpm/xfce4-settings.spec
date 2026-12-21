@@ -24,8 +24,10 @@ BuildRequires:  intltool
 BuildRequires:  libXrandr-devel
 BuildRequires:  libcanberra-devel
 BuildRequires:  libnotify-devel
+BuildRequires:  pkgconfig(libxfce4session-client-1) >= 4.21.2
 BuildRequires:  libxfce4ui-devel >= %{xfce_version}
 BuildRequires:  libxfce4util-devel >= %{xfce_version}
+BuildRequires:  pkgconfig(xkbregistry)
 BuildRequires:  libxklavier-devel
 BuildRequires:  make
 BuildRequires:  meson

@@ -76,8 +76,8 @@ preferences.
 %doc AUTHORS NEWS
 %{_bindir}/xfce4-power-manager
 %{_bindir}/xfce4-power-manager-settings
-%{_sbindir}/xfce4-pm-helper
-%{_sbindir}/xfpm-power-backlight-helper
+%{_libexecdir}/xfce4-pm-helper
+%{_libexecdir}/xfpm-power-backlight-helper
 %{_libdir}/xfce4/panel/plugins/libxfce4powermanager.so
 %config(noreplace) %{_sysconfdir}/xdg/autostart/xfce4-power-manager.desktop
 %{_datadir}/applications/xfce4-power-manager-settings.desktop
