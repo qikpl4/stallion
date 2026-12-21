@@ -1,3 +1,4 @@
+%global source_date_epoch_from_changelog 0
 # Xfce 4.20 spec file - xfwm4 is X11-only (no 4.21 series)
 %global xfce_major 4
 %global xfce_minor 20

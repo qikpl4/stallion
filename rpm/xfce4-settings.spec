@@ -1,3 +1,4 @@
+%global source_date_epoch_from_changelog 0
 # Xfce 4.21 spec file - Maintainable for 4.22
 %global xfce_major 4
 %global xfce_minor 21
@@ -28,7 +29,6 @@ BuildRequires:  libxfce4util-devel >= %{xfce_version}
 BuildRequires:  libxklavier-devel
 BuildRequires:  make
 BuildRequires:  meson
-BuildRequires:  upower-devel
 BuildRequires:  xfconf-devel >= %{xfce_version}
 
 Requires:       xfconf
@@ -49,7 +49,6 @@ This package includes the settings manager applications for the Xfce desktop.
     -Dxorg-libinput=disabled \
     -Dxrandr=enabled \
     -Dgtk-layer-shell=enabled \
-    -Dupower=enabled \
     -Dcolord=enabled \
     -Dsound-settings=true
 

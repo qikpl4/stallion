@@ -1,3 +1,4 @@
+%global source_date_epoch_from_changelog 0
 %global minorversion 1.2
 %global xfceversion 4.20
 

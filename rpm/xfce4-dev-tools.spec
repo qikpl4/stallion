@@ -1,3 +1,4 @@
+%global source_date_epoch_from_changelog 0
 %global xfceversion 4.21
 
 Name:           xfce4-dev-tools

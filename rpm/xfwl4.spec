@@ -1,3 +1,4 @@
+%global source_date_epoch_from_changelog 0
 # Xfce 4.21 spec file for xfwl4 - Maintainable for 4.22
 # libdisplay-info, pixman and libseat requirements are all met by ELN.
 

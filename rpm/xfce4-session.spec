@@ -1,3 +1,4 @@
+%global source_date_epoch_from_changelog 0
 # Xfce 4.21 spec file - Maintainable for 4.22
 %global xfce_major 4
 %global xfce_minor 21
@@ -101,10 +102,7 @@ Development files for xfce4-session.
 %{_datadir}/man/man1/xfce4-session.1*
 %{_datadir}/man/man1/xfce4-session-logout.1*
 %{_datadir}/polkit-1/actions/org.xfce.session.policy
-%{_datadir}/wayland-sessions/xfce-wayland.desktop
 %{_datadir}/xdg-desktop-portal/xfce-portals.conf
-%{_datadir}/xfce4/labwc/labwc-environment
-%{_datadir}/xfce4/labwc/labwc-rc.xml
 
 %files devel
 %{_includedir}/xfce4/libxfce4session-client-1/
